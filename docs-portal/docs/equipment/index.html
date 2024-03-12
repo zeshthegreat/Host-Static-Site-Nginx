@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essential Equipment - The Coffee Guide</title>
+  <meta name="description" content="The tools of the trade for the home barista.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+  <script>
+    (function () {
+      const stored = localStorage.getItem('theme');
+      // Default to dark (Espresso) theme for this premium look
+      if (stored === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-[#160F0B] text-[#F2E2C6] flex h-screen overflow-hidden font-sans relative spotlight">
+
+  <!-- Grain Overlay -->
+  <div class="bg-texture"></div>
+
+  <!-- Mobile Header -->
+  <header class="md:hidden absolute top-0 left-0 right-0 h-16 flex items-center justify-between px-6 z-30 bg-[#160F0B]/80 backdrop-blur-md border-b border-[#3B281D]">
+    <a href="/" class="font-serif font-bold text-xl text-white">Coffee Guide</a>
+    <button id="mobile-menu-toggle" class="p-2 text-[#C68B59] focus:outline-none" aria-label="Toggle menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Sidebar Overlay (Mobile) -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden md:hidden"></div>
+
+  
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 md:w-80 shrink-0 -translate-x-full md:translate-x-0 md:static border-r border-[#3B281D] overflow-y-auto p-8 flex flex-col gap-10 bg-[#211711]/95 backdrop-blur-2xl transition-transform duration-500 cubic-bezier(0.2, 0.8, 0.2, 1)">
+
+    <div class="flex justify-between items-center">
+      <a href="/" class="font-serif font-bold text-2xl tracking-tighter text-white hover:text-[#C68B59] transition-colors">
+        Coffee Guide
+      </a>
+      <button id="theme-toggle" class="p-2.5 rounded-full hover:bg-white/5 transition-colors border border-white/5 hover:border-[#C68B59]/30 text-[#C68B59]" aria-label="Toggle theme">☕</button>
+    </div>
+
+    
+    <div class="relative" role="search">
+      <label for="search-input" class="sr-only">Search the guide</label>
+      <input type="search" id="search-input" placeholder="Search techniques..." autocomplete="off" spellcheck="false" class="w-full px-5 py-3 border border-white/10 rounded-2xl bg-white/5 focus:ring-2 focus:ring-[#C68B59] outline-none text-sm placeholder-[#F2E2C6]/30 backdrop-blur-sm transition-all focus:bg-white/10" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list">
+      <ul id="search-results" role="listbox" aria-label="Search results" class="absolute left-0 right-0 mt-3 bg-[#211711] border border-[#3B281D] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] hidden max-h-80 overflow-y-auto z-20 text-sm overflow-hidden"></ul>
+    </div>
+
+    
+    <nav aria-label="Main navigation" class="flex-1">
+      <ul class="space-y-3">
+          <li>
+            <a href="/docs/introduction/" class="group flex items-center px-4 py-3 rounded-2xl text-sm font-medium transition-all hover:bg-white/5 text-[#F2E2C6]/60 hover:text-white">
+              <span class="w-1 h-1 rounded-full mr-4 transition-all group-hover:w-2 bg-transparent group-hover:bg-[#3B281D]"></span>
+              The Coffee Renaissance
+            </a>
+          </li>
+          <li>
+            <a href="/docs/equipment/" class="group flex items-center px-4 py-3 rounded-2xl text-sm font-medium transition-all hover:bg-white/5 text-white bg-[#C68B59]/20 shadow-sm ring-1 ring-[#C68B59]/30" aria-current="page">
+              <span class="w-1 h-1 rounded-full mr-4 transition-all group-hover:w-2 bg-[#C68B59]"></span>
+              Essential Equipment
+            </a>
+          </li>
+          <li>
+            <a href="/docs/techniques/" class="group flex items-center px-4 py-3 rounded-2xl text-sm font-medium transition-all hover:bg-white/5 text-[#F2E2C6]/60 hover:text-white">
+              <span class="w-1 h-1 rounded-full mr-4 transition-all group-hover:w-2 bg-transparent group-hover:bg-[#3B281D]"></span>
+              Brewing Techniques
+            </a>
+          </li>
+          <li>
+            <a href="/docs/beans/" class="group flex items-center px-4 py-3 rounded-2xl text-sm font-medium transition-all hover:bg-white/5 text-[#F2E2C6]/60 hover:text-white">
+              <span class="w-1 h-1 rounded-full mr-4 transition-all group-hover:w-2 bg-transparent group-hover:bg-[#3B281D]"></span>
+              Understanding the Bean
+            </a>
+          </li>
+      </ul>
+    </nav>
+    
+    <div class="pt-8 border-t border-[#3B281D] text-[10px] uppercase tracking-widest text-[#C68B59]/40 font-semibold italic">
+      "Life begins after coffee."
+    </div>
+  </aside>
+
+  
+  <main class="flex-1 overflow-y-auto pt-16 md:pt-0 relative z-10" id="main-content">
+    <div class="max-w-4xl mx-auto px-6 md:px-12 py-16 md:py-24 animate-fade-in-content">
+      <article class="prose max-w-none">
+        <h1 id="essential-equipment">Essential Equipment</h1>
+<p>You don't need a laboratory to brew great coffee, but a few key tools will drastically improve your consistency and flavor.</p>
+<h2 id="1-the-burr-grinder">1. The Burr Grinder</h2>
+<p>The most important investment. Unlike blade grinders that &quot;shatter&quot; beans into uneven chunks, burr grinders &quot;crush&quot; them into uniform particles.</p>
+<ul>
+<li><strong>Why it matters:</strong> Uniformity ensures that all grounds extract at the same rate.</li>
+<li><strong>Recommendation:</strong> Look for a grinder with adjustable settings (from Coarse to Fine).</li>
+</ul>
+<h2 id="2-a-digital-scale">2. A Digital Scale</h2>
+<p>Volume is unreliable for coffee. Beans have different densities, and a tablespoon of one roast might weigh twice as much as another.</p>
+<ul>
+<li><strong>Precision:</strong> Aim for a scale that measures in 0.1g increments.</li>
+<li><strong>Ratio:</strong> Most brewers aim for a 1:16 ratio (1g of coffee to 16g of water).</li>
+</ul>
+<h2 id="3-the-gooseneck-kettle">3. The Gooseneck Kettle</h2>
+<p>If you are doing pour-over, a gooseneck kettle is essential. The narrow spout allows for precise control over where and how fast you pour.</p>
+<ul>
+<li><strong>Temperature Control:</strong> Ideally, your water should be between 195°F and 205°F (90°C - 96°C).</li>
+</ul>
+<h2 id="4-quality-water">4. Quality Water</h2>
+<p>Coffee is 98% water. If your tap water tastes like chlorine, your coffee will too. Use filtered water for the best results.</p>
+<h2 id="summary-checklist">Summary Checklist</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tool</th>
+<th style="text-align:left">Importance</th>
+<th style="text-align:left">Budget Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Burr Grinder</td>
+<td style="text-align:left">Mandatory</td>
+<td style="text-align:left">Start with a high-quality hand grinder.</td>
+</tr>
+<tr>
+<td style="text-align:left">Digital Scale</td>
+<td style="text-align:left">Mandatory</td>
+<td style="text-align:left">Any kitchen scale with grams works.</td>
+</tr>
+<tr>
+<td style="text-align:left">Kettle</td>
+<td style="text-align:left">High</td>
+<td style="text-align:left">Standard kettles work, but require a steady hand.</td>
+</tr>
+<tr>
+<td style="text-align:left">Filtered Water</td>
+<td style="text-align:left">High</td>
+<td style="text-align:left">A simple charcoal filter pitcher is enough.</td>
+</tr>
+</tbody>
+</table>
+
+      </article>
+      
+      <footer class="mt-32 pt-12 border-t border-[#3B281D] flex flex-col sm:flex-row justify-between items-center gap-8 text-[11px] uppercase tracking-widest text-[#C68B59]/40 font-bold">
+        <p>&copy; 2026 The Coffee Guide. Brewed with passion.</p>
+        <div class="flex gap-10">
+          <a href="/docs/beans/" class="hover:text-[#F2E2C6] transition-colors">Beans</a>
+          <a href="/docs/equipment/" class="hover:text-[#F2E2C6] transition-colors">Equipment</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <style>
+    @keyframes fade-in-content {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-in-content {
+      animation: fade-in-content 0.8s ease-out forwards;
+    }
+  </style>
+
+  <script>
+    // ── Theme Toggle ────────────────────────────────────────────────────────
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // ── Mobile Menu Toggle ──────────────────────────────────────────────────
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+    function toggleMobileMenu() {
+      sidebar.classList.toggle('-translate-x-full');
+      sidebarOverlay.classList.toggle('hidden');
+    }
+
+    mobileMenuToggle?.addEventListener('click', toggleMobileMenu);
+    sidebarOverlay?.addEventListener('click', toggleMobileMenu);
+
+    // ── Fuzzy Search ────────────────────────────────────────────────────────
+    const searchInput  = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
+    let fuse = null;
+
+    fetch('/api/search.json')
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to load search index');
+        return res.json();
+      })
+      .then(data => {
+        fuse = new Fuse(data, {
+          keys: [
+            { name: 'title',   weight: 0.7 },
+            { name: 'content', weight: 0.3 },
+          ],
+          threshold: 0.35,
+          ignoreLocation: true,
+        });
+      })
+      .catch(() => {});
+
+    const escapeHTML = (str) =>
+      String(str).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[c]));
+
+    let searchTimer;
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        const query = e.target.value.trim();
+        if (!query || !fuse) {
+          closeResults();
+          return;
+        }
+
+        const results = fuse.search(query).slice(0, 7);
+        searchInput.setAttribute('aria-expanded', 'true');
+
+        if (results.length > 0) {
+          searchResults.innerHTML = results
+            .map(
+              (r) => `
+              <li role="option">
+                <a href="${escapeHTML(r.item.url)}"
+                   class="block px-6 py-5 hover:bg-white/5 transition-colors border-b border-white/5 last:border-0">
+                  <div class="font-semibold text-white">${escapeHTML(r.item.title)}</div>
+                  <div class="text-[10px] uppercase tracking-[0.2em] text-[#C68B59]/60 mt-1">${escapeHTML(r.item.url)}</div>
+                </a>
+              </li>`
+            )
+            .join('');
+        } else {
+          searchResults.innerHTML =
+            '<li class="px-6 py-5 text-[#C68B59]/40 text-xs italic tracking-widest uppercase font-bold" role="option" aria-disabled="true">No matches found</li>';
+        }
+        searchResults.classList.remove('hidden');
+      }, 120);
+    });
+
+    function closeResults() {
+      searchResults.classList.add('hidden');
+      searchInput.setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        closeResults();
+      }
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeResults();
+        searchInput.blur();
+      }
+    });
+  </script>
+</body>
+</html>
